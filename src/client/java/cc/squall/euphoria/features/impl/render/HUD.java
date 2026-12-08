@@ -9,7 +9,7 @@ import cc.squall.euphoria.utils.render.components.TextComponent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class HUD extends Feature {
-    private static final String name = "c0balt";
+    private static final String name = "euphoria";
     private static final int watermarkX = 8;
     private final Animation watermarkAnim = new Animation(Easing.CIRC_OUT, 400);
 
@@ -24,7 +24,7 @@ public class HUD extends Feature {
         int x = (int) (-width + watermarkAnim.get(width + watermarkX));
 
         Lifecycle lifecycle = new Lifecycle();
-        lifecycle.add(new TextComponent(mc.font, name, x, 10, ColorUtil.parseHex("4A6DA8")));
+        lifecycle.add(new TextComponent(mc.font, name, x, 10, ColorUtil.toRGBA(ColorUtil.ACCENT)));
         lifecycle.draw(graphics, partialTick);
     }
 
