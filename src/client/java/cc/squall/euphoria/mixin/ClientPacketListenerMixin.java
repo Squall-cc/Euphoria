@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(ClientPacketListener.class)
 public abstract class ClientPacketListenerMixin {
     @Inject(method = "sendChat", at = @At("HEAD"), cancellable = true)
-    private void cobalt$onSendChat(String content, CallbackInfo ci) {
+    private void euphoria$onSendChat(String content, CallbackInfo ci) {
         EventChatSend event = Client.getInstance().getEventBus().post(new EventChatSend(content));
         if (event.isCancelled()) {
             Minecraft.getInstance().gui.hud.getChat().addRecentChat(content);

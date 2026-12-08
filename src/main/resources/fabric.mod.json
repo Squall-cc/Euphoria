@@ -1,8 +1,8 @@
 {
 	"schemaVersion": 1,
-	"id": "cobalt",
+	"id": "euphoria",
 	"version": "${version}",
-	"name": "cobalt",
+	"name": "euphoria",
 	"description": "",
 	"authors": [
 		"sunsuke"
@@ -10,19 +10,19 @@
 	"contact": {
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/cobalt/icon.png",
+	"icon": "assets/euphoria/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"cc.squall.cobalt.Client"
+			"cc.squall.euphoria.Client"
 		],
 		"badoptimizations": [
-			"cc.squall.cobalt.mixin.ModInteg.BadOptimizationsHook"
+			"cc.squall.euphoria.mixin.ModInteg.BadOptimizationsHook"
 		]
 	},
 	"mixins": [
 		{
-			"config": "cobalt.client.mixins.json",
+			"config": "euphoria.client.mixins.json",
 			"environment": "client"
 		}
 	],

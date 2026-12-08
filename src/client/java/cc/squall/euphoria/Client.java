@@ -2,7 +2,6 @@ package cc.squall.euphoria;
 
 import cc.squall.euphoria.features.Feature;
 import cc.squall.euphoria.features.FeatureManager;
-import cc.squall.euphoria.utils.render.components.ComponentManager;
 import cc.squall.euphoria.utils.render.draggable.DraggableManager;
 import lombok.Getter;
 import lombok.Setter;
@@ -22,9 +21,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class Client implements ClientModInitializer {
-    public static final String MOD_ID = "cobalt";
+    public static final String MOD_ID = "euphoria";
     @Getter
-    public String clientName = "cobalt";
+    public String clientName = "euphoria";
 
     @Getter
     public final IEventBus eventBus = new EventBus();
@@ -41,8 +40,7 @@ public class Client implements ClientModInitializer {
     @Getter
     private static Client instance;
     @Getter
-    private static ComponentManager compMan;
-    @Getter
+
     @Setter
     private float renderDeltaTime;
     //meteor paste
@@ -59,15 +57,14 @@ public class Client implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         instance = this;
-        compMan = new ComponentManager();
         mc = Minecraft.getInstance();
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             log.info("Force loading mixins");
             MixinEnvironment.getCurrentEnvironment().audit();
         }
-        log.warn("cobalt starting");
+        log.warn("euphoria starting");
 
-        eventBus.registerLambdaFactory("cc.squall.cobalt", (lookupInMethod, klass) -> (MethodHandles.Lookup) lookupInMethod.invoke(null, klass, MethodHandles.lookup()));
+        eventBus.registerLambdaFactory("cc.squall.euphoria", (lookupInMethod, klass) -> (MethodHandles.Lookup) lookupInMethod.invoke(null, klass, MethodHandles.lookup()));
 
         featman = new FeatureManager();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {

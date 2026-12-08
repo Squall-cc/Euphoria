@@ -14,7 +14,7 @@ public class HUD extends Feature {
     private final Animation watermarkAnim = new Animation(Easing.CIRC_OUT, 400);
 
     public HUD() {
-        super("HUD", "Renders various informative/decorative things on your screen", Category.Render);
+        super("HUD", "Renders various informative/decorative elements on your screen", Category.Render);
     }
     // idk if "things" is a good choice here
 

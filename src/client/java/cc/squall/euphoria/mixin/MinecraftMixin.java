@@ -14,7 +14,7 @@ public class MinecraftMixin {
     private long cobalt$lastFrame = System.nanoTime();
 
     @Inject(method = "runTick", at = @At("HEAD"))
-    private void cobalt$updateDeltaTime(boolean advanceGameTime, CallbackInfo ci) {
+    private void euphoria$updateDeltaTime(boolean advanceGameTime, CallbackInfo ci) {
         long now = System.nanoTime();
         float deltaMs = (now - cobalt$lastFrame) / 1_000_000f;
         cobalt$lastFrame = now;

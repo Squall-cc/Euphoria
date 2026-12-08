@@ -17,7 +17,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"cobalt" {
+		"euphoria" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
