@@ -3,7 +3,7 @@
 	"id": "cobalt",
 	"version": "${version}",
 	"name": "cobalt",
-	"description": "cobalt client",
+	"description": "",
 	"authors": [
 		"sunsuke"
 	],
