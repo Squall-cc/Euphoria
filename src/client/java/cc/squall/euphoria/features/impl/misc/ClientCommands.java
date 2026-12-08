@@ -8,6 +8,11 @@ import net.minecraft.network.chat.Component;
 
 import cc.squall.euphoria.events.EventChatSend;
 import meteordevelopment.orbit.EventHandler;
+//https://github.com/yxzeroo/openastralis/tree/main/src/main/java/astralis/command/impl
+//astralis has it ithink
+// figure out how 2 do custom color for commands
+// no ai
+// have fun david
 
 public class ClientCommands extends Feature {
     public ClientCommands() {
@@ -82,8 +87,7 @@ public class ClientCommands extends Feature {
     private void print(String message) {
         mc.execute(() ->
                 mc.gui.hud.getChat().addClientSystemMessage(
-                        // todo: add color options once settings are made
-                        Component.literal("[cobalt] ").withStyle(ChatFormatting.AQUA)
+                        Component.literal("[euphoria] ").withStyle(ChatFormatting.AQUA)
                                 .append(Component.literal(message).withStyle(ChatFormatting.WHITE))
                 )
         );
