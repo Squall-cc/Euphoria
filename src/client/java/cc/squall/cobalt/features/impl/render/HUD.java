@@ -5,7 +5,6 @@ import cc.squall.cobalt.utils.render.ColorUtil;
 import cc.squall.cobalt.utils.render.animation.Animation;
 import cc.squall.cobalt.utils.render.animation.Direction;
 import cc.squall.cobalt.utils.render.animation.animations.EaseOutCirc;
-import cc.squall.cobalt.utils.datatypes.tuples.immutable.ImmutablePair;
 import cc.squall.cobalt.utils.render.components.Lifecycle;
 import cc.squall.cobalt.utils.render.components.TextComponent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -26,8 +25,9 @@ public class HUD extends Feature {
         watermarkAnim.setEndPoint(width + watermarkX);
         int x = (int) (-width + watermarkAnim.getOutput());
 
-        new Lifecycle().draw(graphics, partialTick, ImmutablePair.of((float) x, 10f),
-                new TextComponent(mc.font, name, ColorUtil.parseHex("4A6DA8")));
+        Lifecycle lifecycle = new Lifecycle();
+        lifecycle.add(new TextComponent(mc.font, name, x, 10, ColorUtil.parseHex("4A6DA8")));
+        lifecycle.draw(graphics, partialTick);
     }
 
     @Override

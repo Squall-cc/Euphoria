@@ -1,22 +1,27 @@
 package cc.squall.cobalt.utils.render.components;
 
-import cc.squall.cobalt.utils.datatypes.tuples.immutable.ImmutablePair;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public final class Lifecycle {
 
-    // stacks vertically
-    public ImmutablePair<Float, Float> draw(GuiGraphicsExtractor graphics, float partialTick,
-                                            ImmutablePair<Float, Float> position, Component... components) {
-        float width = 0;
-        float height = 0;
-        float y = position.getSecond();
-        for (Component c : components) {
-            width = Math.max(width, c.width());
-            height += c.height();
-            c.draw(graphics, position.getFirst(), y, partialTick);
-            y += c.height();
+    public final List<Component> list = new ArrayList<>();
+
+    public Lifecycle add(Component... components) {
+        list.addAll(Arrays.asList(components)); // why is intellij so goated :drooling_face:
+        return this;
+    }
+
+    public void clear() {
+        list.clear();
+    }
+
+    public void draw(GuiGraphicsExtractor graphics, float partialTick) {
+        for (Component component : list) {
+            component.draw(graphics, partialTick);
         }
-        return ImmutablePair.of(width, height);
     }
 }

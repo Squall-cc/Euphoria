@@ -5,41 +5,25 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public class TextComponent extends Component {
 
-    private final String text;
-    private final int x;
-    private final int y;
     private final Font mcFont;
+    private final String text;
     private final int color;
+    private final boolean shadow;
 
-    public TextComponent(Font font, String text, int x, int y, int color) {
+    public TextComponent(Font font, String text, float x, float y, int color, boolean shadow) {
+        super(x, y, font.width(text), font.lineHeight);
         this.mcFont = font;
         this.text = text;
-        this.x = x;
-        this.y = y;
         this.color = color;
+        this.shadow = shadow;
     }
 
-    public TextComponent(Font font, String text, int color) {
-        this(font, text, 0, 0, color);
+    public TextComponent(Font font, String text, float x, float y, int color) {
+        this(font, text, x, y, color, true);
     }
 
     @Override
     public void draw(GuiGraphicsExtractor graphics, float partialTick) {
-        draw(graphics, x, y, partialTick);
-    }
-
-    @Override
-    public void draw(GuiGraphicsExtractor graphics, float x, float y, float partialTick) {
-        graphics.text(mcFont, text, (int) x, (int) y, color, true);
-    }
-
-    @Override
-    public float width() {
-        return mcFont.width(text);
-    }
-
-    @Override
-    public float height() {
-        return mcFont.lineHeight;
+        graphics.text(mcFont, text, (int) x, (int) y, color, shadow);
     }
 }

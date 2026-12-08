@@ -4,20 +4,46 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public abstract class Component {
 
-    public void draw(GuiGraphicsExtractor graphics, float partialTick) {
+    protected float x;
+    protected float y;
+    protected float width;
+    protected float height;
 
+    protected Component(float x, float y, float width, float height) {
+        this.x = x;
+        this.y = y;
+        this.width = width;
+        this.height = height;
     }
 
-    /** Draws with the top-left corner at x, y. Used by {@link Lifecycle}. */
-    public void draw(GuiGraphicsExtractor graphics, float x, float y, float partialTick) {
+    public abstract void draw(GuiGraphicsExtractor graphics, float partialTick);
 
+    public float x() {
+        return x;
+    }
+
+    public float y() {
+        return y;
     }
 
     public float width() {
-        return 0;
+        return width;
     }
 
     public float height() {
-        return 0;
+        return height;
+    }
+
+    public float centerX() {
+        return x + width / 2f;
+    }
+
+    public float centerY() {
+        return y + height / 2f;
+    }
+
+    public void setPosition(float x, float y) {
+        this.x = x;
+        this.y = y;
     }
 }
